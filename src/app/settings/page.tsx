@@ -4,7 +4,7 @@ import React from 'react';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Settings as SettingsIcon, Moon, Trash2, Shield, User } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toggleTheme } from '@/redux/slices/themeSlice';
 import { clearHistory } from '@/redux/slices/historySlice';
@@ -26,7 +26,7 @@ export default function SettingsPage() {
                 <Card>
                     <CardHeader className="border-b border-gray-100 dark:border-gray-800">
                         <div className="flex items-center gap-2">
-                            <User className="h-5 w-5 text-primary" />
+                            <Icon icon="ph:user-light" className="h-5 w-5 text-primary" />
                             <CardTitle>Account Details</CardTitle>
                         </div>
                     </CardHeader>
@@ -51,7 +51,7 @@ export default function SettingsPage() {
                 <Card>
                     <CardHeader className="border-b border-gray-100 dark:border-gray-800">
                         <div className="flex items-center gap-2">
-                            <SettingsIcon className="h-5 w-5 text-indigo-500" />
+                            <Icon icon="ph:gear-light" className="h-5 w-5 text-indigo-500" />
                             <CardTitle>Preferences</CardTitle>
                         </div>
                     </CardHeader>
@@ -62,10 +62,10 @@ export default function SettingsPage() {
                                 <p className="text-sm text-gray-500">Toggle dark mode interface.</p>
                             </div>
                             <button
-                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${darkMode ? 'bg-primary' : 'bg-gray-300'}`}
+                                className={`relative inline-flex h-6 w-11 items-center rounded-none transition-colors ${darkMode ? 'bg-primary' : 'bg-gray-300'}`}
                                 onClick={() => dispatch(toggleTheme())}
                             >
-                                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${darkMode ? 'translate-x-6' : 'translate-x-1'}`} />
+                                <span className={`inline-block h-4 w-4 transform rounded-none bg-white transition-transform ${darkMode ? 'translate-x-6' : 'translate-x-1'}`} />
                             </button>
                         </div>
 
@@ -86,7 +86,7 @@ export default function SettingsPage() {
                 <Card className="border-red-100 dark:border-red-900/30">
                     <CardHeader className="border-b border-red-50 dark:border-red-900/20 bg-red-50/50 dark:bg-red-900/10">
                         <div className="flex items-center gap-2">
-                            <Shield className="h-5 w-5 text-red-500" />
+                            <Icon icon="ph:shield-light" className="h-5 w-5 text-red-500" />
                             <CardTitle className="text-red-600 dark:text-red-400">Danger Zone</CardTitle>
                         </div>
                     </CardHeader>
@@ -106,7 +106,7 @@ export default function SettingsPage() {
                                 }}
                                 disabled={historyCount === 0}
                             >
-                                <Trash2 className="h-4 w-4 mr-2" />
+                                <Icon icon="ph:trash-light" className="h-4 w-4 mr-2" />
                                 Clear Data
                             </Button>
                         </div>

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Card, CardContent } from '../ui/Card';
-import { LucideIcon } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { cn } from '../ui/Button';
 
 interface StatsCardProps {
     title: string;
     value: string | number;
-    icon: LucideIcon;
+    icon: string;
     trend?: {
         value: number;
         isPositive: boolean;
@@ -15,7 +15,7 @@ interface StatsCardProps {
     iconColorClass?: string;
 }
 
-export function StatsCard({ title, value, icon: Icon, trend, className, iconColorClass = "text-primary dark:text-primary" }: StatsCardProps) {
+export function StatsCard({ title, value, icon, trend, className, iconColorClass = "text-primary dark:text-primary" }: StatsCardProps) {
     return (
         <Card className={cn("overflow-hidden transition-all hover:shadow-md", className)}>
             <CardContent className="p-6">
@@ -29,8 +29,8 @@ export function StatsCard({ title, value, icon: Icon, trend, className, iconColo
                             </p>
                         )}
                     </div>
-                    <div className={cn("p-3 rounded-full bg-primary/10 dark:bg-primary/20", iconColorClass)}>
-                        <Icon className="h-6 w-6" />
+                    <div className={cn("p-3 rounded-none bg-gray-100 dark:bg-gray-800", iconColorClass)}>
+                        <Icon icon={icon} className="h-6 w-6" />
                     </div>
                 </div>
             </CardContent>

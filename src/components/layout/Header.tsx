@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Menu, Moon, Sun, Bell } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { Button } from '../ui/Button';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
@@ -21,7 +21,7 @@ export function Header({ setSidebarOpen }: { setSidebarOpen?: (open: boolean) =>
                         onClick={() => setSidebarOpen(true)}
                     >
                         <span className="sr-only">Open sidebar</span>
-                        <Menu className="h-6 w-6" aria-hidden="true" />
+                        <Icon icon="ph:list-light" className="h-6 w-6" aria-hidden="true" />
                     </button>
                 )}
             </div>
@@ -30,12 +30,12 @@ export function Header({ setSidebarOpen }: { setSidebarOpen?: (open: boolean) =>
                 {/* Notifications */}
                 <button
                     type="button"
-                    className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 relative outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full transition-colors"
+                    className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 relative outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-none transition-colors"
                 >
                     <span className="sr-only">View notifications</span>
-                    <Bell className="h-5 w-5" aria-hidden="true" />
+                    <Icon icon="ph:bell-light" className="h-5 w-5" aria-hidden="true" />
                     {/* Notification badge */}
-                    <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-red-500 transform translate-x-1/2 -translate-y-1/2"></span>
+                    <span className="absolute top-2 right-2.5 h-2 w-2 rounded-none bg-red-500 transform translate-x-1/2 -translate-y-1/2"></span>
                 </button>
 
                 <div className="h-6 w-px bg-gray-200 dark:bg-gray-800" aria-hidden="true" />
@@ -45,9 +45,9 @@ export function Header({ setSidebarOpen }: { setSidebarOpen?: (open: boolean) =>
                     variant="ghost"
                     size="icon"
                     onClick={() => dispatch(toggleTheme())}
-                    className="rounded-full"
+                    className="rounded-none"
                 >
-                    {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                    {darkMode ? <Icon icon="ph:sun-light" className="h-5 w-5" /> : <Icon icon="ph:moon-light" className="h-5 w-5" />}
                 </Button>
             </div>
         </header>

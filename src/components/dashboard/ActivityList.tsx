@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
 import { HistoryItem } from '@/redux/slices/historySlice';
-import { MessageSquare, FileText, Bot } from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 // Writing a tiny helper since date-fns isn't installed
 const timeAgo = (date: number) => {
@@ -32,15 +32,15 @@ export function ActivityList({ activities }: ActivityListProps) {
             <CardContent className="flex-1 overflow-y-auto">
                 {activities.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-full text-center p-6 text-gray-500">
-                        <Bot className="h-10 w-10 mb-2 opacity-20" />
+                        <Icon icon="ph:robot-light" className="h-10 w-10 mb-2 opacity-20" />
                         <p className="text-sm">No recent activity. Start chatting or generating content to see it here.</p>
                     </div>
                 ) : (
                     <div className="space-y-6">
                         {activities.slice(0, 5).map((activity) => (
                             <div key={activity.id} className="flex gap-4">
-                                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 dark:bg-primary/20 text-primary">
-                                    <MessageSquare className="h-5 w-5" />
+                                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-gray-100 dark:bg-gray-800 text-foreground">
+                                    <Icon icon="ph:chat-teardrop-text-light" className="h-5 w-5" />
                                 </div>
                                 <div className="flex flex-col flex-1 min-w-0">
                                     <p className="text-sm font-medium text-foreground truncate">{activity.prompt}</p>

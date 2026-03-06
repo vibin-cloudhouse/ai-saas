@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, Sparkles, Copy, Check } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { cn } from '../ui/Button';
 import ReactMarkdown from 'react-markdown';
 
@@ -24,10 +24,10 @@ export function ChatMessage({ role, content, isTyping }: ChatMessageProps) {
             <div className="mx-auto max-w-4xl flex gap-4 md:gap-6 px-4">
                 {/* Avatar */}
                 <div className={cn(
-                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
-                    isUser ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white" : "bg-primary text-white"
+                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-none",
+                    isUser ? "bg-gradient-to-br from-indigo-500 to-purple-500 text-white" : "bg-primary text-background"
                 )}>
-                    {isUser ? <User className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
+                    {isUser ? <Icon icon="ph:user-light" className="h-5 w-5" /> : <Icon icon="ph:sparkles-light" className="h-5 w-5" />}
                 </div>
 
                 {/* Content */}
@@ -40,7 +40,7 @@ export function ChatMessage({ role, content, isTyping }: ChatMessageProps) {
                                 className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-gray-400 hover:text-foreground rounded"
                                 title="Copy to clipboard"
                             >
-                                {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                                {copied ? <Icon icon="ph:check-light" className="h-4 w-4 text-emerald-500" /> : <Icon icon="ph:copy-light" className="h-4 w-4" />}
                             </button>
                         )}
                     </div>
@@ -48,9 +48,9 @@ export function ChatMessage({ role, content, isTyping }: ChatMessageProps) {
                     <div className={cn("text-base leading-relaxed prose dark:prose-invert max-w-none break-words", isUser ? "font-normal" : "text-gray-800 dark:text-gray-200")}>
                         {isTyping ? (
                             <div className="flex items-center space-x-1 py-2">
-                                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                                <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                                <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                                <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                                <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
                             </div>
                         ) : (
                             isUser ? (

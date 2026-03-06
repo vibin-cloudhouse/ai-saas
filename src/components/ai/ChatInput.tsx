@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Mic } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { cn } from '../ui/Button';
 
 interface ChatInputProps {
@@ -43,7 +43,7 @@ export function ChatInput({ onSend, isLoading }: ChatInputProps) {
         <div className="mx-auto max-w-4xl w-full">
             <form
                 onSubmit={handleSubmit}
-                className="relative flex items-end w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-card shadow-sm transition-shadow focus-within:shadow-md focus-within:ring-1 focus-within:ring-primary/50"
+                className="relative flex items-end w-full overflow-hidden rounded-none border border-gray-200 dark:border-gray-800 bg-white dark:bg-card shadow-none transition-shadow focus-within:shadow-none focus-within:ring-1 focus-within:ring-primary/50"
             >
                 <textarea
                     ref={textareaRef}
@@ -59,24 +59,24 @@ export function ChatInput({ onSend, isLoading }: ChatInputProps) {
                 <div className="absolute bottom-2 right-2 flex items-center gap-1">
                     <button
                         type="button"
-                        className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50"
+                        className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-none hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50"
                         disabled={isLoading}
                         title="Voice prompt"
                     >
-                        <Mic className="h-5 w-5" />
+                        <Icon icon="ph:microphone-light" className="h-5 w-5" />
                     </button>
 
                     <button
                         type="submit"
                         disabled={!input.trim() || isLoading}
                         className={cn(
-                            "flex h-9 w-9 items-center justify-center rounded-xl transition-all",
+                            "flex h-9 w-9 items-center justify-center rounded-none transition-all",
                             input.trim() && !isLoading
-                                ? "bg-primary text-white shadow-sm hover:bg-primary/90"
+                                ? "bg-primary text-background shadow-none hover:bg-primary/90"
                                 : "bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
                         )}
                     >
-                        <Send className="h-4 w-4 ml-0.5" />
+                        <Icon icon="ph:paper-plane-right-light" className="h-4 w-4 ml-0.5" />
                     </button>
                 </div>
             </form>

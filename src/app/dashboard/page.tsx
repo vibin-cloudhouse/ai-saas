@@ -3,7 +3,7 @@
 import React from 'react';
 import { StatsCard } from '@/components/dashboard/StatsCard';
 import { ActivityList } from '@/components/dashboard/ActivityList';
-import { MessageSquare, Zap, Bookmark, History } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
@@ -25,26 +25,26 @@ export default function DashboardPage() {
                 <StatsCard
                     title="Total Prompts Used"
                     value={history.length}
-                    icon={MessageSquare}
+                    icon={"ph:chat-teardrop-light"}
                     trend={{ value: 12, isPositive: true }}
                 />
                 <StatsCard
                     title="Saved Prompts"
                     value={savedPrompts.length}
-                    icon={Bookmark}
-                    iconColorClass="text-purple-500 dark:text-purple-400"
+                    icon={"ph:bookmark-simple-light"}
+                    iconColorClass="text-foreground"
                 />
                 <StatsCard
                     title="Last AI Activity"
                     value={history.length > 0 ? "Today" : "Never"}
-                    icon={History}
-                    iconColorClass="text-emerald-500 dark:text-emerald-400"
+                    icon={"ph:clock-counter-clockwise-light"}
+                    iconColorClass="text-foreground"
                 />
                 <StatsCard
                     title="AI Requests"
                     value={history.length * 2} // mock logic
-                    icon={Zap}
-                    iconColorClass="text-amber-500 dark:text-amber-400"
+                    icon={"ph:lightning-light"}
+                    iconColorClass="text-foreground"
                 />
             </div>
 
@@ -63,26 +63,26 @@ export default function DashboardPage() {
                         <CardContent className="space-y-4">
                             <Link href="/chat" className="block w-full">
                                 <Button className="w-full justify-start h-12" variant="outline">
-                                    <MessageSquare className="mr-3 h-5 w-5 text-primary" />
+                                    <Icon icon="ph:chat-teardrop-light" className="mr-3 h-5 w-5 text-primary" />
                                     New AI Chat
                                 </Button>
                             </Link>
                             <Link href="/generator" className="block w-full">
                                 <Button className="w-full justify-start h-12" variant="outline">
-                                    <Zap className="mr-3 h-5 w-5 text-purple-500" />
+                                    <Icon icon="ph:lightning-light" className="mr-3 h-5 w-5 text-foreground" />
                                     Generate Content
                                 </Button>
                             </Link>
                             <Link href="/prompts" className="block w-full">
                                 <Button className="w-full justify-start h-12" variant="outline">
-                                    <Bookmark className="mr-3 h-5 w-5 text-emerald-500" />
+                                    <Icon icon="ph:bookmark-simple-light" className="mr-3 h-5 w-5 text-foreground" />
                                     Browse Prompts
                                 </Button>
                             </Link>
 
-                            <div className="mt-8 p-4 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 border border-primary/20">
+                            <div className="mt-8 p-4 rounded-none bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
                                 <h4 className="font-semibold mb-2 flex items-center gap-2">
-                                    <Zap className="h-4 w-4 text-amber-500 fill-amber-500" />
+                                    <Icon icon="ph:lightning-fill" className="h-4 w-4 text-foreground" />
                                     Pro Tip
                                 </h4>
                                 <p className="text-sm text-gray-600 dark:text-gray-300">

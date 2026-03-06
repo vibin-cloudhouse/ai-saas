@@ -5,7 +5,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { ChatMessage } from '@/components/ai/ChatMessage';
 import { ChatInput } from '@/components/ai/ChatInput';
 import { useAI } from '@/hooks/useAI';
-import { Bot, Trash2 } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { Button } from '@/components/ui/Button';
 
 export default function ChatPage() {
@@ -27,7 +27,7 @@ export default function ChatPage() {
                         <p className="text-sm text-gray-500">Powered by Google Gemini</p>
                     </div>
                     <Button variant="outline" size="sm" onClick={clearChat} className="text-gray-500 hover:text-red-500">
-                        <Trash2 className="h-4 w-4 mr-2" />
+                        <Icon icon="ph:trash-light" className="h-4 w-4 mr-2" />
                         Clear Chat
                     </Button>
                 </div>
@@ -36,8 +36,8 @@ export default function ChatPage() {
                 <div className="flex-1 overflow-y-auto w-full custom-scrollbar py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
                     {messages.length === 0 ? (
                         <div className="flex flex-col items-center justify-center h-full text-center max-w-md mx-auto">
-                            <div className="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
-                                <Bot className="h-8 w-8 text-primary" />
+                            <div className="h-16 w-16 bg-primary/10 rounded-none flex items-center justify-center mb-6">
+                                <Icon icon="ph:robot-light" className="h-8 w-8 text-primary" />
                             </div>
                             <h2 className="text-xl font-bold mb-2">How can I help you today?</h2>
                             <p className="text-gray-500 dark:text-gray-400 mb-8">
@@ -53,7 +53,7 @@ export default function ChatPage() {
                                     <button
                                         key={suggestion}
                                         onClick={() => sendMessage(suggestion)}
-                                        className="p-3 text-sm text-left border border-gray-200 dark:border-gray-800 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors text-gray-700 dark:text-gray-300"
+                                        className="p-3 text-sm text-left border border-gray-200 dark:border-gray-800 rounded-none hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors text-gray-700 dark:text-gray-300"
                                     >
                                         {suggestion}
                                     </button>

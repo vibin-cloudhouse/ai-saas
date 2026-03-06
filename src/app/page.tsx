@@ -3,15 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { ArrowRight, Sparkles, Zap, MessageSquare, History, Bookmark } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 
 export default function LandingPage() {
   const features = [
-    { name: 'AI Chat', description: 'Advanced conversational AI with context awareness.', icon: MessageSquare },
-    { name: 'Content Generation', description: 'Generate blogs, emails, and social media posts in seconds.', icon: Zap },
-    { name: 'Prompt Library', description: 'Save and reuse your most effective prompts.', icon: Bookmark },
-    { name: 'History Tracking', description: 'Never lose a great conversation with automatic history.', icon: History },
+    { name: 'AI Chat', description: 'Advanced conversational AI with context awareness.', icon: 'ph:chat-teardrop-light' },
+    { name: 'Content Generation', description: 'Generate blogs, emails, and social media posts in seconds.', icon: 'ph:lightning-light' },
+    { name: 'Prompt Library', description: 'Save and reuse your most effective prompts.', icon: 'ph:bookmark-simple-light' },
+    { name: 'History Tracking', description: 'Never lose a great conversation with automatic history.', icon: 'ph:clock-counter-clockwise-light' },
   ];
 
   return (
@@ -19,8 +19,8 @@ export default function LandingPage() {
       {/* Navbar main*/}
       <header className="px-6 h-20 flex items-center justify-between border-b border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-card/50 backdrop-blur-md sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
-            <Sparkles className="h-6 w-6" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-none bg-primary text-background">
+            <Icon icon="ph:sparkles-light" className="h-6 w-6" />
           </div>
           <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
             AI Workspace
@@ -28,7 +28,7 @@ export default function LandingPage() {
         </div>
         <div>
           <Link href="/dashboard">
-            <Button className="rounded-full font-semibold">
+            <Button className="rounded-none font-semibold">
               Go to Dashboard
             </Button>
           </Link>
@@ -69,12 +69,12 @@ export default function LandingPage() {
               className="flex items-center justify-center gap-4 pt-4"
             >
               <Link href="/dashboard">
-                <Button size="lg" className="rounded-full text-lg h-14 px-8 group font-semibold shadow-xl shadow-primary/25">
-                  Start Free <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <Button size="lg" className="rounded-none text-lg h-14 px-8 group font-semibold shadow-none">
+                  Start Free <Icon icon="ph:arrow-right-light" className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
               <Link href="/chat">
-                <Button size="lg" variant="outline" className="rounded-full text-lg h-14 px-8 font-semibold">
+                <Button size="lg" variant="outline" className="rounded-none text-lg h-14 px-8 font-semibold">
                   Try AI Chat
                 </Button>
               </Link>
@@ -98,10 +98,10 @@ export default function LandingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-card hover:shadow-lg transition-all"
+                  className="p-6 rounded-none border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-card hover:shadow-none transition-all"
                 >
-                  <div className="h-12 w-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-6">
-                    <feature.icon className="h-6 w-6" />
+                  <div className="h-12 w-12 bg-primary/10 text-primary rounded-none flex items-center justify-center mb-6">
+                    <Icon icon={feature.icon} className="h-6 w-6" />
                   </div>
                   <h3 className="text-xl font-bold mb-2">{feature.name}</h3>
                   <p className="text-gray-500 dark:text-gray-400 leading-relaxed">{feature.description}</p>
@@ -119,14 +119,14 @@ export default function LandingPage() {
             </div>
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
               {['Free', 'Pro', 'Team'].map((plan) => (
-                <div key={plan} className={`p-8 rounded-3xl border ${plan === 'Pro' ? 'border-primary shadow-xl shadow-primary/10 relative transform md:-translate-y-4 bg-white dark:bg-card' : 'border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-card/50'}`}>
-                  {plan === 'Pro' && <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Most Popular</span>}
+                <div key={plan} className={`p-8 rounded-none border ${plan === 'Pro' ? 'border-primary shadow-none relative transform md:-translate-y-4 bg-white dark:bg-card' : 'border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-card/50'}`}>
+                  {plan === 'Pro' && <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-background px-3 py-1 rounded-none text-xs font-bold uppercase tracking-wide">Most Popular</span>}
                   <h3 className="text-2xl font-bold">{plan}</h3>
                   <p className="mt-4 text-gray-500">${plan === 'Free' ? '0' : plan === 'Pro' ? '19' : '49'} <span className="text-sm">/ month</span></p>
                   <ul className="mt-8 space-y-4 mb-8">
                     {[1, 2, 3, 4].map(i => <li key={i} className="flex items-center text-sm text-gray-600 dark:text-gray-400"><Check className="h-4 w-4 text-emerald-500 mr-2" /> Feature {i} included</li>)}
                   </ul>
-                  <Button variant={plan === 'Pro' ? 'primary' : 'outline'} className="w-full rounded-xl">Get Started</Button>
+                  <Button variant={plan === 'Pro' ? 'primary' : 'outline'} className="w-full rounded-none">Get Started</Button>
                 </div>
               ))}
             </div>

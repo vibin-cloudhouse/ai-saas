@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { cn } from './Button';
 
 interface LoaderProps {
@@ -19,7 +19,7 @@ export function Loader({ size = 'md', className, text, fullScreen }: LoaderProps
 
     const loaderContent = (
         <div className={cn("flex flex-col items-center justify-center gap-3", className)}>
-            <Loader2 className={cn("animate-spin text-primary", sizes[size])} />
+            <Icon icon="ph:spinner-gap-bold" className={cn("animate-spin text-primary", sizes[size])} />
             {text && <p className="text-sm font-medium text-gray-500 dark:text-gray-400 animate-pulse">{text}</p>}
         </div>
     );
@@ -37,10 +37,10 @@ export function Loader({ size = 'md', className, text, fullScreen }: LoaderProps
 
 export function TypingLoader() {
     return (
-        <div className="flex items-center space-x-1 p-4 bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-tl-sm w-fit max-w-[100px]">
-            <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
+        <div className="flex items-center space-x-1 p-4 bg-gray-100 dark:bg-gray-800 rounded-none w-fit max-w-[100px]">
+            <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
+            <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
+            <div className="w-2 h-2 rounded-none bg-gray-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
         </div>
     );
 }

@@ -7,7 +7,7 @@ import { RootState } from '@/redux/store';
 import { deleteSavedPrompt, SavedPrompt } from '@/redux/slices/promptSlice';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Bookmark, Plus, Trash2, Copy, Check } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
 import { addSavedPrompt } from '@/redux/slices/promptSlice';
@@ -55,7 +55,7 @@ export default function PromptsPage() {
                     </div>
 
                     <Button onClick={() => setIsModalOpen(true)} className="shrink-0 bg-primary hover:bg-primary/90 text-white shadow-md shadow-primary/20">
-                        <Plus className="h-4 w-4 mr-2" />
+                        <Icon icon="ph:plus-light" className="h-4 w-4 mr-2" />
                         New Prompt
                     </Button>
                 </div>
@@ -71,8 +71,8 @@ export default function PromptsPage() {
                                         </span>
                                         <CardTitle className="text-lg leading-tight group-hover:text-primary transition-colors">{prompt.title}</CardTitle>
                                     </div>
-                                    <div className="p-2 bg-primary/10 rounded-lg text-primary opacity-50 group-hover:opacity-100 transition-opacity">
-                                        <Bookmark className="h-5 w-5" />
+                                    <div className="p-2 bg-primary/10 rounded-none text-primary opacity-50 group-hover:opacity-100 transition-opacity">
+                                        <Icon icon="ph:bookmark-simple-light" className="h-5 w-5" />
                                     </div>
                                 </div>
                             </CardHeader>
@@ -86,7 +86,7 @@ export default function PromptsPage() {
                                         className="flex-1 border-gray-200 dark:border-gray-700 hover:bg-primary hover:text-white hover:border-primary transition-colors"
                                         onClick={() => handleCopy(prompt.id, prompt.content)}
                                     >
-                                        {copiedId === prompt.id ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
+                                        {copiedId === prompt.id ? <Icon icon="ph:check-light" className="h-4 w-4 mr-2" /> : <Icon icon="ph:copy-light" className="h-4 w-4 mr-2" />}
                                         {copiedId === prompt.id ? 'Copied' : 'Copy'}
                                     </Button>
                                     <Button
@@ -95,7 +95,7 @@ export default function PromptsPage() {
                                         className="shrink-0 group-hover:text-red-500 hover:bg-red-50 tracking-white dark:hover:bg-red-950/30"
                                         onClick={() => dispatch(deleteSavedPrompt(prompt.id))}
                                     >
-                                        <Trash2 className="h-4 w-4" />
+                                        <Icon icon="ph:trash-light" className="h-4 w-4" />
                                     </Button>
                                 </div>
                             </CardContent>

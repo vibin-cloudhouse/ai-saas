@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardContent } from '../ui/Card';
-import { Copy, Save, RotateCcw, Check } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { Button } from '../ui/Button';
 import ReactMarkdown from 'react-markdown';
 
@@ -33,16 +33,16 @@ export function AIResponseCard({ content, onCopy, onSave, onRegenerate }: AIResp
             <div className="flex items-center justify-end gap-2 px-6 pb-4 opacity-0 group-hover:opacity-100 transition-opacity">
                 {onRegenerate && (
                     <Button variant="ghost" size="sm" onClick={onRegenerate} className="h-8 text-xs gap-1.5 text-gray-500 hover:text-foreground">
-                        <RotateCcw className="h-3.5 w-3.5" /> Regenerate
+                        <Icon icon="ph:arrow-counter-clockwise-light" className="h-3.5 w-3.5" /> Regenerate
                     </Button>
                 )}
                 {onSave && (
                     <Button variant="ghost" size="sm" onClick={onSave} className="h-8 text-xs gap-1.5 text-gray-500 hover:text-foreground">
-                        <Save className="h-3.5 w-3.5" /> Save
+                        <Icon icon="ph:floppy-disk-light" className="h-3.5 w-3.5" /> Save
                     </Button>
                 )}
                 <Button variant="ghost" size="sm" onClick={handleCopy} className="h-8 text-xs gap-1.5 text-gray-500 hover:text-foreground">
-                    {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? <Icon icon="ph:check-light" className="h-3.5 w-3.5 text-emerald-500" /> : <Icon icon="ph:copy-light" className="h-3.5 w-3.5" />}
                     {copied ? 'Copied' : 'Copy'}
                 </Button>
             </div>
